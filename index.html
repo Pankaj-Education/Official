@@ -341,34 +341,10 @@ src="https://www.facebook.com/tr?id=30290534797199962&ev=PageView&noscript=1"
         });
     </script>
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-
-  const btn = document.getElementById("telegram-link");
-  if (!btn) return;
-
-  btn.addEventListener("click", function (e) {
-
-    // ✅ Sirf real human click
-    if (!e.isTrusted) {
-      e.preventDefault();
-      return;
-    }
-
-    // ✅ Already tracked?
-    if (localStorage.getItem("telegram_subscribed") === "true") {
-      return;
-    }
-
-    localStorage.setItem("telegram_subscribed", "true");
-
-    const eventId = "tg_sub_" + Date.now();
-
-    if (typeof fbq !== "undefined") {
-      fbq('track', 'Subscribe', {}, { eventID: eventId });
-    }
-
-  });
-
+document.getElementById("telegram-link").addEventListener("click", function () {
+  if (typeof fbq === "function") {
+    fbq('track', 'Subscribe');
+  }
 });
 </script>
 </body></html>
